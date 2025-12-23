@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just One Question 💖</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      color: #e91e63;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    p {
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+    button {
+      padding: 12px 26px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    #yesBtn {
+      background: #4caf50;
+      color: white;
+    }
+    #yesBtn:hover { transform: scale(1.05); }
+    #noBtn {
+      background: #f44336;
+      color: white;
+      position: absolute;
+      left: 55%;
+      top: 60%;
+    }
+    #response {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #4caf50;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hey 💕</h1>
+    <img src="https://via.placeholder.com/400x250?text=Us" alt="memory" />
+    <p>
+      I’ve been meaning to ask you something important.
+      You make my days brighter, my laughs louder,
+      and honestly… life better.
+    </p>
+    <p><strong>Will you be my girlfriend?</strong></p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+      <button id="noBtn" onclick="runAway()">No 🙃</button>
+    </div>
+
+    <div id="response">YAY!! You just made me the happiest person ever 😭✨</div>
+  </div>
+
+  <script>
+    let clicks = 0;
+    const noBtn = document.getElementById('noBtn');
+    const messages = [
+      "Are you sure? 🤨",
+      "Think again 😅",
+      "Come onnn 🥺",
+      "You’re kinda special you know 💗",
+      "Okay okay… last try 😭"
+    ];
+
+    function sayYes() {
+      document.getElementById('response').style.display = 'block';
+      document.querySelector('.buttons').style.display = 'none';
+    }
+
+    function runAway() {
+      if (clicks < messages.length) {
+        noBtn.innerText = messages[clicks];
+        clicks++;
+      } else {
+        noBtn.style.display = 'none';
+        return;
+      }
+      const x = Math.random() * 250;
+      const y = Math.random() * 80;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+  </script>
+</body>
+</html>
